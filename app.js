@@ -93,6 +93,7 @@
     ];
 
     return {
+      theme: 'dark', // 'dark' | 'light'
       unit: 'kg',
       soundEnabled: true,
       vibrateEnabled: true,
@@ -130,6 +131,17 @@
     } catch {
       return createDefaultState();
     }
+  }
+
+  function applyTheme() {
+    const isLight = state.theme === 'light';
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.textContent = isLight ? '🌸' : '🌙';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#fdf7f0' : '#15100e');
+    const toggle = document.getElementById('lightModeToggle');
+    if (toggle) toggle.checked = isLight;
   }
 
   function saveState() {
@@ -315,6 +327,12 @@
 
     const pct = Math.max(0, Math.min(100, (remainingMs / (timerTotalSec * 1000)) * 100));
     document.getElementById('timerProgressFill').style.width = `${pct}%`;
+
+    const ring = document.getElementById('timerRingFg');
+    if (ring) {
+      const circumference = 113.1;
+      ring.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+    }
   }
 
   function adjustTimer(deltaSec) {
@@ -383,6 +401,7 @@
     if (routine.length === 0) {
       document.getElementById('selectedDaySubtitle').textContent = '등록된 운동이 없어요';
       document.getElementById('dayProgressBadge').textContent = '0 / 0 세트';
+      document.getElementById('dayProgressFill').style.width = '0%';
       listEl.innerHTML = `
         <div class="empty-state">
           <div class="empty-emoji">🐶</div>
@@ -569,6 +588,8 @@
     });
 
     document.getElementById('dayProgressBadge').textContent = `${doneSets} / ${totalSets} 세트`;
+    const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+    document.getElementById('dayProgressFill').style.width = `${pct}%`;
   }
 
   function renderRoutineManageView() {
@@ -670,6 +691,7 @@
   }
 
   function renderAll() {
+    applyTheme();
     renderHeaderUnit();
     renderWeekdays();
     renderWorkoutView();
@@ -981,6 +1003,20 @@
 
   // Event Bindings
   function bindEvents() {
+    const toggleTheme = () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      saveState();
+      applyTheme();
+      showToast(state.theme === 'light' ? '🌸 크림 파스텔 모드 ON!' : '🌙 다크 브라운 모드 ON!');
+    };
+
+    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+    document.getElementById('lightModeToggle').addEventListener('change', (e) => {
+      state.theme = e.target.checked ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
     document.getElementById('unitToggleBtn').addEventListener('click', () => {
       state.unit = state.unit === 'kg' ? 'lb' : 'kg';
       saveState();

@@ -11,6 +11,9 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <title>채키와 함께 득근! 🐾</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -21,17 +24,20 @@
         <div class="chaeky-avatar" id="chaekyAvatar" aria-hidden="true">
           <svg viewBox="0 0 120 120" class="chaeky-svg">
             <circle cx="60" cy="62" r="42" fill="#f4a261" />
-            <ellipse cx="28" cy="42" rx="12" ry="22" transform="rotate(-18 28 42)" fill="#d97736" />
-            <ellipse cx="92" cy="42" rx="12" ry="22" transform="rotate(18 92 42)" fill="#d97736" />
+            <ellipse cx="26" cy="43" rx="12" ry="22" transform="rotate(-20 26 43)" fill="#d67536" />
+            <ellipse cx="94" cy="43" rx="12" ry="22" transform="rotate(20 94 43)" fill="#d67536" />
             <ellipse cx="60" cy="73" rx="23" ry="18" fill="#fff3e6" />
-            <circle cx="45" cy="55" r="5" fill="#2b211c" />
-            <circle cx="75" cy="55" r="5" fill="#2b211c" />
-            <circle cx="46.5" cy="53.5" r="1.8" fill="#ffffff" />
-            <circle cx="76.5" cy="53.5" r="1.8" fill="#ffffff" />
-            <ellipse cx="34" cy="65" rx="5.5" ry="3.2" fill="#ff9ebb" opacity="0.8" />
-            <ellipse cx="86" cy="65" rx="5.5" ry="3.2" fill="#ff9ebb" opacity="0.8" />
-            <ellipse cx="60" cy="67" rx="6" ry="4.2" fill="#2b211c" />
-            <path d="M54 74 Q60 80 66 74" fill="none" stroke="#2b211c" stroke-width="2.8" stroke-linecap="round" />
+            <circle cx="45" cy="55" r="5.2" fill="#261b16" />
+            <circle cx="75" cy="55" r="5.2" fill="#261b16" />
+            <circle cx="46.8" cy="53.2" r="1.9" fill="#ffffff" />
+            <circle cx="76.8" cy="53.2" r="1.9" fill="#ffffff" />
+            <ellipse cx="34" cy="65" rx="6" ry="3.4" fill="#ff9ebb" opacity="0.85" />
+            <ellipse cx="86" cy="65" rx="6" ry="3.4" fill="#ff9ebb" opacity="0.85" />
+            <ellipse cx="60" cy="67" rx="6" ry="4.2" fill="#261b16" />
+            <path d="M54 74 Q60 80 66 74" fill="none" stroke="#261b16" stroke-width="2.8" stroke-linecap="round" />
+            <!-- Cute Collar & Heart Tag -->
+            <path d="M35 95 Q60 104 85 95" fill="none" stroke="#ff7597" stroke-width="5.5" stroke-linecap="round" />
+            <circle cx="60" cy="103" r="5.5" fill="#ffd166" stroke="#261b16" stroke-width="1.5" />
           </svg>
         </div>
         <div class="brand-text">
@@ -40,10 +46,15 @@
         </div>
       </div>
 
-      <button type="button" class="unit-pill" id="unitToggleBtn" aria-label="단위 전환">
-        <span class="unit-active" id="unitLabel">kg</span>
-        <span class="unit-sub" id="unitSubLabel">→ lb 보기</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="theme-pill" id="themeToggleBtn" aria-label="테마 전환" title="다크 / 크림 라이트 모드 전환">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button type="button" class="unit-pill" id="unitToggleBtn" aria-label="단위 전환">
+          <span class="unit-active" id="unitLabel">kg</span>
+          <span class="unit-sub" id="unitSubLabel">→ lb 보기</span>
+        </button>
+      </div>
     </header>
 
     <!-- Weekday Selector -->
@@ -54,11 +65,16 @@
       <!-- TAB 1: Today's Workout -->
       <section id="viewWorkout" class="view active">
         <div class="day-summary-card">
-          <div>
-            <h2 id="selectedDayTitle">월요일 루틴</h2>
-            <p id="selectedDaySubtitle" class="muted-text">운동을 선택해서 시작하세요</p>
+          <div class="day-summary-top">
+            <div>
+              <h2 id="selectedDayTitle">월요일 루틴</h2>
+              <p id="selectedDaySubtitle" class="muted-text">운동을 선택해서 시작하세요</p>
+            </div>
+            <div class="day-progress-badge" id="dayProgressBadge">0 / 0 세트</div>
           </div>
-          <div class="day-progress-badge" id="dayProgressBadge">0 / 0 세트</div>
+          <div class="day-progress-track" aria-hidden="true">
+            <div class="day-progress-fill" id="dayProgressFill"></div>
+          </div>
         </div>
 
         <div id="workoutExerciseList" class="exercise-list"></div>
@@ -94,7 +110,17 @@
       <!-- TAB 3: History & Backup -->
       <section id="viewHistory" class="view">
         <div class="card">
-          <h3>⚙️ 채키 타이머 & 알림 설정</h3>
+          <h3>⚙️ 채키 테마 · 타이머 · 알림 설정</h3>
+          <div class="setting-row">
+            <div>
+              <strong>크림 파스텔 라이트 모드 🌸</strong>
+              <p class="muted-text">부드러운 크림 &amp; 파스텔 핑크 테마로 전환해요</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="lightModeToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
           <div class="setting-row">
             <div>
               <strong>타이머 종료 알림음</strong>
@@ -158,9 +184,18 @@
         <div class="timer-progress-fill" id="timerProgressFill"></div>
       </div>
       <div class="timer-content">
-        <div class="timer-info">
-          <span class="timer-tag">🐾 휴식 중 · <span id="timerExerciseName">운동</span></span>
-          <div class="timer-clock" id="timerClock">01:30</div>
+        <div class="timer-left">
+          <div class="timer-ring-wrap" aria-hidden="true">
+            <svg viewBox="0 0 44 44" class="timer-ring-svg">
+              <circle cx="22" cy="22" r="18" class="timer-ring-bg" />
+              <circle cx="22" cy="22" r="18" class="timer-ring-fg" id="timerRingFg" />
+            </svg>
+            <span class="timer-ring-emoji">🐾</span>
+          </div>
+          <div class="timer-info">
+            <span class="timer-tag">휴식 중 · <span id="timerExerciseName">운동</span></span>
+            <div class="timer-clock" id="timerClock">01:30</div>
+          </div>
         </div>
         <div class="timer-controls">
           <button type="button" class="timer-btn" id="timerMinusBtn">-15초</button>
