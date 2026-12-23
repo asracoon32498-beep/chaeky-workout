@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1614" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="채키득근" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>채키와 함께 득근! 🐾</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header with Chaeky Mascot -->
+    <header class="app-header">
+      <div class="brand-area">
+        <div class="chaeky-avatar" id="chaekyAvatar" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="chaeky-svg">
+            <circle cx="60" cy="62" r="42" fill="#f4a261" />
+            <ellipse cx="28" cy="42" rx="12" ry="22" transform="rotate(-18 28 42)" fill="#d97736" />
+            <ellipse cx="92" cy="42" rx="12" ry="22" transform="rotate(18 92 42)" fill="#d97736" />
+            <ellipse cx="60" cy="73" rx="23" ry="18" fill="#fff3e6" />
+            <circle cx="45" cy="55" r="5" fill="#2b211c" />
+            <circle cx="75" cy="55" r="5" fill="#2b211c" />
+            <circle cx="46.5" cy="53.5" r="1.8" fill="#ffffff" />
+            <circle cx="76.5" cy="53.5" r="1.8" fill="#ffffff" />
+            <ellipse cx="34" cy="65" rx="5.5" ry="3.2" fill="#ff9ebb" opacity="0.8" />
+            <ellipse cx="86" cy="65" rx="5.5" ry="3.2" fill="#ff9ebb" opacity="0.8" />
+            <ellipse cx="60" cy="67" rx="6" ry="4.2" fill="#2b211c" />
+            <path d="M54 74 Q60 80 66 74" fill="none" stroke="#2b211c" stroke-width="2.8" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>채키득근 🐾</h1>
+          <p class="chaeky-speech" id="chaekySpeech">오늘도 채키랑 같이 득근하자멍!</p>
+        </div>
+      </div>
+
+      <button type="button" class="unit-pill" id="unitToggleBtn" aria-label="단위 전환">
+        <span class="unit-active" id="unitLabel">kg</span>
+        <span class="unit-sub" id="unitSubLabel">→ lb 보기</span>
+      </button>
+    </header>
+
+    <!-- Weekday Selector -->
+    <nav class="weekday-bar" id="weekdayBar" aria-label="요일 선택"></nav>
+
+    <!-- Main Content Views -->
+    <main class="main-content">
+      <!-- TAB 1: Today's Workout -->
+      <section id="viewWorkout" class="view active">
+        <div class="day-summary-card">
+          <div>
+            <h2 id="selectedDayTitle">월요일 루틴</h2>
+            <p id="selectedDaySubtitle" class="muted-text">운동을 선택해서 시작하세요</p>
+          </div>
+          <div class="day-progress-badge" id="dayProgressBadge">0 / 0 세트</div>
+        </div>
+
+        <div id="workoutExerciseList" class="exercise-list"></div>
+
+        <div class="action-row-bottom">
+          <button type="button" class="btn btn-secondary btn-lg" id="quickAddExerciseBtn">
+            ＋ 운동 추가
+          </button>
+          <button type="button" class="btn btn-primary btn-lg" id="finishWorkoutBtn">
+            🐶 오늘 운동 완료!
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: Routine Manager -->
+      <section id="viewRoutine" class="view">
+        <div class="section-header">
+          <div>
+            <h2 id="routineDayTitle">월요일 루틴 편집</h2>
+            <p class="muted-text">부위별 70+종 운동 검색, 순서 변경, 요일 복사</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="openAddModalBtn">＋ 운동 추가</button>
+        </div>
+
+        <div class="routine-toolbar">
+          <button type="button" class="btn btn-secondary btn-sm" id="openTemplateModalBtn">✨ 추천 분할 루틴 불러오기</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="openCopyDayModalBtn">📋 다른 요일로 복사</button>
+        </div>
+
+        <div id="routineManageList" class="routine-manage-list"></div>
+      </section>
+
+      <!-- TAB 3: History & Backup -->
+      <section id="viewHistory" class="view">
+        <div class="card">
+          <h3>⚙️ 채키 타이머 & 알림 설정</h3>
+          <div class="setting-row">
+            <div>
+              <strong>타이머 종료 알림음</strong>
+              <p class="muted-text">휴식이 끝나면 경쾌한 비프음이 울려요</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="soundToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>진동 알림</strong>
+              <p class="muted-text">지원되는 스마트폰에서 진동이 울려요</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="vibrateToggle" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <strong>알림음 테스트</strong>
+              <p class="muted-text">iOS/안드로이드 소리 확인용</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="testSoundBtn">🔔 소리 테스트</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>💾 데이터 백업 & 복원 (JSON)</h3>
+          <p class="muted-text mb-12">로그인 없이 내 폰에 자동 저장됩니다. 가끔 파일로 백업해 두면 안심이에요!</p>
+          <div class="backup-buttons">
+            <button type="button" class="btn btn-primary" id="exportJsonBtn">⬇️ JSON 내보내기</button>
+            <label class="btn btn-secondary file-label">
+              ⬆️ JSON 불러오기
+              <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="history-header">
+            <h3>🏆 최근 운동 기록</h3>
+            <span class="muted-text" id="historyCountBadge">0회</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+
+        <div class="card danger-zone">
+          <button type="button" class="btn btn-danger-outline" id="resetAllBtn">
+            🗑️ 모든 데이터 초기화 (기본 샘플로 복원)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Rest Timer Banner -->
+    <div class="rest-timer-dock hidden" id="restTimerDock" role="status" aria-live="polite">
+      <div class="timer-progress-track">
+        <div class="timer-progress-fill" id="timerProgressFill"></div>
+      </div>
+      <div class="timer-content">
+        <div class="timer-info">
+          <span class="timer-tag">🐾 휴식 중 · <span id="timerExerciseName">운동</span></span>
+          <div class="timer-clock" id="timerClock">01:30</div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="timer-btn" id="timerMinusBtn">-15초</button>
+          <button type="button" class="timer-btn" id="timerPlusBtn">+15초</button>
+          <button type="button" class="timer-btn timer-skip" id="timerSkipBtn">건너뛰기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="하단 메뉴">
+      <button type="button" class="nav-btn active" data-tab="viewWorkout">
+        <span class="nav-icon">🏋️</span>
+        <span class="nav-label">오늘 운동</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="viewRoutine">
+        <span class="nav-icon">📋</span>
+        <span class="nav-label">루틴 관리</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="viewHistory">
+        <span class="nav-icon">🦴</span>
+        <span class="nav-label">기록 · 백업</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add / Edit Exercise Modal (With 70+ Library Search & Filter) -->
+  <div class="modal-backdrop hidden" id="exerciseModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">운동 추가하기 🐾</h3>
+        <button type="button" class="icon-close-btn" id="closeModalBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <form id="exerciseForm" class="modal-body">
+        <input type="hidden" id="editExerciseId" />
+        <input type="hidden" id="exPartInput" value="기타" />
+        <input type="hidden" id="exTipInput" value="" />
+
+        <div class="library-picker-box" id="libraryPickerBox">
+          <div class="part-filter-tabs" id="partFilterTabs"></div>
+          <input type="search" id="exerciseSearchInput" class="search-input" placeholder="🔍 운동 이름 검색 (예: 스쿼트, 덤벨, 랫풀)" />
+          <div class="library-results" id="libraryResults"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="exNameInput">운동 이름 (직접 입력 가능)</label>
+          <input type="text" id="exNameInput" placeholder="예: 바벨 스쿼트" required />
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label for="exSetsInput">목표 세트</label>
+            <input type="number" id="exSetsInput" min="1" max="20" value="4" required />
+          </div>
+          <div class="form-group">
+            <label for="exRepsInput">목표 횟수</label>
+            <input type="number" id="exRepsInput" min="1" max="100" value="10" required />
+          </div>
+          <div class="form-group">
+            <label for="exWeightInput">기본 중량 (<span id="modalUnitSpan">kg</span>)</label>
+            <input type="number" id="exWeightInput" min="0" step="0.5" value="20" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exRestInput">휴식 시간 (초)</label>
+          <div class="rest-chips" id="restChips">
+            <button type="button" class="chip" data-sec="45">45초</button>
+            <button type="button" class="chip" data-sec="60">60초</button>
+            <button type="button" class="chip active" data-sec="90">90초</button>
+            <button type="button" class="chip" data-sec="120">2분</button>
+            <button type="button" class="chip" data-sec="180">3분</button>
+          </div>
+          <input type="number" id="exRestInput" min="5" max="600" step="5" value="90" required />
+        </div>
+
+        <div class="form-group">
+          <label for="exNoteInput">기구 세팅 / 메모 (선택)</label>
+          <input type="text" id="exNoteInput" placeholder="예: 의자 4칸, 손목 스트랩 착용" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg full-width">저장하기 🐶</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Recommended Routine Template Modal -->
+  <div class="modal-backdrop hidden" id="templateModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>✨ 추천 분할 루틴 불러오기</h3>
+        <button type="button" class="icon-close-btn" id="closeTemplateModalBtn" aria-label="닫기">✕</button>
+      </div>
+      <p class="muted-text mb-12">선택한 템플릿이 요일별 루틴에 자동으로 세팅됩니다. (불러온 뒤 자유롭게 수정 가능)</p>
+      <div id="templateList" class="template-list"></div>
+    </div>
+  </div>
+
+  <!-- Copy Day Modal -->
+  <div class="modal-backdrop hidden" id="copyDayModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="copyDayModalTitle">📋 다른 요일로 루틴 복사</h3>
+        <button type="button" class="icon-close-btn" id="closeCopyDayModalBtn" aria-label="닫기">✕</button>
+      </div>
+      <p class="muted-text mb-12">현재 요일의 운동 목록을 아래 선택한 요일에 복사합니다.</p>
+      <div id="copyDayGrid" class="copy-day-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./exercises.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

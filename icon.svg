@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#241e1b"/>
+  <circle cx="256" cy="264" r="168" fill="#f4a261"/>
+  <!-- Ears -->
+  <ellipse cx="122" cy="182" rx="48" ry="86" transform="rotate(-18 122 182)" fill="#d97736"/>
+  <ellipse cx="390" cy="182" rx="48" ry="86" transform="rotate(18 390 182)" fill="#d97736"/>
+  <!-- Face patch -->
+  <ellipse cx="256" cy="308" rx="92" ry="74" fill="#fff3e6"/>
+  <!-- Eyes -->
+  <circle cx="196" cy="236" r="20" fill="#2b211c"/>
+  <circle cx="316" cy="236" r="20" fill="#2b211c"/>
+  <circle cx="202" cy="229" r="7" fill="#ffffff"/>
+  <circle cx="322" cy="229" r="7" fill="#ffffff"/>
+  <!-- Cheeks -->
+  <ellipse cx="154" cy="276" rx="22" ry="13" fill="#ff9ebb" opacity="0.7"/>
+  <ellipse cx="358" cy="276" rx="22" ry="13" fill="#ff9ebb" opacity="0.7"/>
+  <!-- Nose -->
+  <ellipse cx="256" cy="284" rx="24" ry="17" fill="#2b211c"/>
+  <ellipse cx="250" cy="279" rx="6" ry="3.5" fill="#ffffff" opacity="0.6"/>
+  <!-- Smile -->
+  <path d="M232 312 Q256 336 280 312" fill="none" stroke="#2b211c" stroke-width="10" stroke-linecap="round"/>
+  <!-- Cute bone badge -->
+  <g transform="translate(360, 385) rotate(-20)">
+    <rect x="-42" y="-12" width="84" height="24" rx="10" fill="#ffe8cc"/>
+    <circle cx="-42" cy="-12" r="14" fill="#ffe8cc"/>
+    <circle cx="-42" cy="12" r="14" fill="#ffe8cc"/>
+    <circle cx="42" cy="-12" r="14" fill="#ffe8cc"/>
+    <circle cx="42" cy="12" r="14" fill="#ffe8cc"/>
+  </g>
+</svg>

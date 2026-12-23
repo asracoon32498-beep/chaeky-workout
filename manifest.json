@@ -1,0 +1,19 @@
+{
+  "name": "채키와 함께 득근! - 운동 루틴 & 타이머",
+  "short_name": "채키득근",
+  "description": "강아지 채키와 함께하는 요일별 운동 루틴, 세트 휴식 타이머 및 중량 기록기",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1614",
+  "theme_color": "#1a1614",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
